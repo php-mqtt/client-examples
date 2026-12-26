@@ -7,7 +7,8 @@ require __DIR__ . '/../shared/config.php';
 
 use PhpMqtt\Client\Examples\Shared\SimpleLogger;
 use PhpMqtt\Client\Exceptions\MqttClientException;
-use PhpMqtt\Client\MqttClient;
+use PhpMqtt\Client\Mqtt3Client;
+use PhpMqtt\Client\Mqtt3ProtocolVersion;
 use Psr\Log\LogLevel;
 
 // Create an instance of a PSR-3 compliant logger. For this example, we will also use the logger to log exceptions.
@@ -15,13 +16,13 @@ $logger = new SimpleLogger(LogLevel::INFO);
 
 try {
     // Create a new instance of an MQTT client and configure it to use the shared broker host and port.
-    $client = new MqttClient(MQTT_BROKER_HOST, MQTT_BROKER_PORT, 'test-subscriber', MqttClient::MQTT_3_1, null, $logger);
+    $client = new Mqtt3Client(MQTT_BROKER_HOST, MQTT_BROKER_PORT, 'test-subscriber', Mqtt3ProtocolVersion::MQTT_3_1, logger: $logger);
 
     // Connect to the broker without specific connection settings but with a clean session.
     $client->connect(null, true);
 
     // Register an event handler which is called whenever a message is received. In our case, we log every received message.
-    $handler = function (MqttClient $client, string $topic, string $message, int $qualityOfService, bool $retained) use ($logger) {
+    $handler = function (Mqtt3Client $client, string $topic, string $message, int $qualityOfService, bool $retained) use ($logger) {
         $logger->info('Received message on topic [{topic}] with QoS {qos}: {message}', [
             'topic' => $topic,
             'message' => $message,

@@ -2,6 +2,8 @@
 
 This repository contains examples for [`php-mqtt/client`](https://github.com/php-mqtt/client).
 
+This branch targets `php-mqtt/client` 3.x (required as `dev-master` until 3.0.0 is released) and requires PHP 8.3 or higher. Examples in sections 1–5 use `Mqtt3Client` and MQTT 3.1; section 6 covers MQTT 5.0 with `Mqtt5Client`.
+
 ## Available Examples
 
 ### 1) Publishing
@@ -47,10 +49,23 @@ The following gives a few examples and ideas what can be done with hooks, althou
 
 ### 5) Interrupting the Loop
 
-Since the event loop provided by `MqttClient::loop()` is an infinite loop by design, most applications need a way to escape it.
+Since the event loop provided by `Mqtt3Client::loop()` and `Mqtt5Client::loop()` is an infinite loop by design, most applications need a way to escape it.
 Most often the primary use case is for a graceful shutdown of the application, to avoid forceful termination.
 
 - [Use `pcntl_signal` to interrupt the loop](05_interuppting_the_loop/01_use_pcntl_signal_to_interrupt_the_loop.php)
+
+### 6) MQTT 5
+
+The MQTT 5 client uses `Mqtt5ConnectionOptions` and supports MQTT 5 properties, acknowledgement handles,
+richer subscription options, typed message contexts and option-carrying disconnects.
+These examples connect to the same broker port as the MQTT 3 examples; the broker must support MQTT 5
+(for example Mosquitto 2.x, EMQX or HiveMQ).
+
+- [Publish a message using MQTT 5](06_mqtt5/01_publish_with_mqtt5.php)
+- [Publish with properties and an acknowledgement callback](06_mqtt5/02_publish_with_properties_and_acknowledgement.php)
+- [Subscribe with MQTT 5 options and message context](06_mqtt5/03_subscribe_with_options.php)
+- [Use MQTT 5 connection options and a last will](06_mqtt5/04_connection_options_and_last_will.php)
+- [Disconnect with MQTT 5 options](06_mqtt5/05_disconnect_with_options.php)
 
 ## How to run the examples?
 

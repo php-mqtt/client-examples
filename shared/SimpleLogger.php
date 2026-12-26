@@ -21,7 +21,7 @@ class SimpleLogger extends AbstractLogger implements LoggerInterface
      *
      * @param string|null $logLevel
      */
-    public function __construct(string $logLevel = null)
+    public function __construct(?string $logLevel = null)
     {
         if ($logLevel === null) {
             $logLevel = LogLevel::DEBUG;
