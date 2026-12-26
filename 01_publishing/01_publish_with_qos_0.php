@@ -7,7 +7,9 @@ require __DIR__ . '/../shared/config.php';
 
 use PhpMqtt\Client\Examples\Shared\SimpleLogger;
 use PhpMqtt\Client\Exceptions\MqttClientException;
-use PhpMqtt\Client\MqttClient;
+use PhpMqtt\Client\Mqtt3Client;
+use PhpMqtt\Client\Mqtt3ProtocolVersion;
+use PhpMqtt\Client\QualityOfService;
 use Psr\Log\LogLevel;
 
 // Create an instance of a PSR-3 compliant logger. For this example, we will also use the logger to log exceptions.
@@ -15,13 +17,13 @@ $logger = new SimpleLogger(LogLevel::INFO);
 
 try {
     // Create a new instance of an MQTT client and configure it to use the shared broker host and port.
-    $client = new MqttClient(MQTT_BROKER_HOST, MQTT_BROKER_PORT, 'test-publisher', MqttClient::MQTT_3_1, null, $logger);
+    $client = new Mqtt3Client(MQTT_BROKER_HOST, MQTT_BROKER_PORT, 'test-publisher', Mqtt3ProtocolVersion::MQTT_3_1, logger: $logger);
 
     // Connect to the broker without specific connection settings but with a clean session.
     $client->connect(null, true);
 
     // Publish the message 'Hello world!' on the topic 'foo/bar/baz' using QoS 0.
-    $client->publish('foo/bar/baz', 'Hello world!', MqttClient::QOS_AT_MOST_ONCE);
+    $client->publish('foo/bar/baz', 'Hello world!', QualityOfService::AT_MOST_ONCE);
 
     // Gracefully terminate the connection to the broker.
     $client->disconnect();

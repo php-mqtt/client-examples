@@ -7,7 +7,9 @@ require __DIR__ . '/../shared/config.php';
 
 use PhpMqtt\Client\Examples\Shared\SimpleLogger;
 use PhpMqtt\Client\Exceptions\MqttClientException;
-use PhpMqtt\Client\MqttClient;
+use PhpMqtt\Client\Mqtt3Client;
+use PhpMqtt\Client\Mqtt3ProtocolVersion;
+use PhpMqtt\Client\QualityOfService;
 use Psr\Log\LogLevel;
 
 // Create an instance of a PSR-3 compliant logger. For this example, we will also use the logger to log exceptions.
@@ -15,7 +17,7 @@ $logger = new SimpleLogger(LogLevel::INFO);
 
 try {
     // Create a new instance of an MQTT client and configure it to use the shared broker host and port.
-    $client = new MqttClient(MQTT_BROKER_HOST, MQTT_BROKER_PORT, 'test-publisher', MqttClient::MQTT_3_1, null, $logger);
+    $client = new Mqtt3Client(MQTT_BROKER_HOST, MQTT_BROKER_PORT, 'test-publisher', Mqtt3ProtocolVersion::MQTT_3_1, logger: $logger);
 
     // Connect to the broker without specific connection settings but with a clean session.
     $client->connect(null, true);
@@ -23,7 +25,7 @@ try {
     // Register an event handler which is run once per loop iteration. For demonstration purposes, we will fetch
     // a random user object from the random-data-api.com API and publish it. We only do so once every five minutes though.
     $lastPublish = 0;
-    $client->registerLoopEventHandler(function (MqttClient $client, float $elapsedTime) use ($logger, &$lastPublish) {
+    $client->registerLoopEventHandler(function (Mqtt3Client $client, float $elapsedTime) use ($logger, &$lastPublish) {
         // If we fetched a user within the last five minutes, we skip this execution.
         if ($lastPublish + 300 > time()) {
             return;
@@ -40,7 +42,7 @@ try {
         }
 
         // The user details are published on the topic 'random/user' as json object, just like we fetched it.
-        $client->publish('random/user', $randomUser, MqttClient::QOS_AT_MOST_ONCE);
+        $client->publish('random/user', $randomUser, QualityOfService::AT_MOST_ONCE);
 
         // Also, we need to update the timestamp of our last random user fetch.
         $lastPublish = time();

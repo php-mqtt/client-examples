@@ -23,9 +23,9 @@
         }
     },
     "require": {
-        "php": "^7.4|^8.0",
+        "php": "^8.3",
         "ext-json": "*",
         "ext-pcntl": "*",
-        "php-mqtt/client": "^1.0"
+        "php-mqtt/client": "^3.0"
     }
 }
