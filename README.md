@@ -2,7 +2,7 @@
 
 This repository contains examples for [`php-mqtt/client`](https://github.com/php-mqtt/client).
 
-This branch targets `php-mqtt/client` 3.x (required as `dev-master` until 3.0.0 is released) and requires PHP 8.3 or higher. Examples in sections 1–5 use `Mqtt3Client` and MQTT 3.1; section 6 covers MQTT 5.0 with `Mqtt5Client`.
+This branch targets `php-mqtt/client` 3.x (`^3.0`) and requires PHP 8.3 or higher. Examples in sections 1–5 use `Mqtt3Client` and MQTT 3.1; section 6 covers MQTT 5.0 with `Mqtt5Client`.
 
 ## Available Examples
 

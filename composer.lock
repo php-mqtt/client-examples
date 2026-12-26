@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2f371424267591f174d025d894d015fb",
+    "content-hash": "207d098245f36124a269e86308a8cff9",
     "packages": [
         {
             "name": "php-mqtt/client",
-            "version": "dev-master",
+            "version": "v3.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/php-mqtt/client.git",
-                "reference": "2bb4624c351d56dbfa896a241b7bb401de124d03"
+                "reference": "e5c369570f2b81f845f2854cef20fa0f897dd38d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/php-mqtt/client/zipball/2bb4624c351d56dbfa896a241b7bb401de124d03",
-                "reference": "2bb4624c351d56dbfa896a241b7bb401de124d03",
+                "url": "https://api.github.com/repos/php-mqtt/client/zipball/e5c369570f2b81f845f2854cef20fa0f897dd38d",
+                "reference": "e5c369570f2b81f845f2854cef20fa0f897dd38d",
                 "shasum": ""
             },
             "require": {
@@ -32,7 +32,6 @@
             "suggest": {
                 "ext-redis": "Required for the RedisRepository"
             },
-            "default-branch": true,
             "type": "library",
             "autoload": {
                 "psr-4": {
@@ -59,9 +58,9 @@
             ],
             "support": {
                 "issues": "https://github.com/php-mqtt/client/issues",
-                "source": "https://github.com/php-mqtt/client/tree/master"
+                "source": "https://github.com/php-mqtt/client/tree/v3.0.0"
             },
-            "time": "2026-12-26T16:00:35+00:00"
+            "time": "2026-12-26T16:50:16+00:00"
         },
         {
             "name": "psr/log",
@@ -117,9 +116,7 @@
     "packages-dev": [],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {
-        "php-mqtt/client": 20
-    },
+    "stability-flags": {},
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
