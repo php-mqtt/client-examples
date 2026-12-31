@@ -67,6 +67,14 @@ These examples connect to the same broker port as the MQTT 3 examples; the broke
 - [Use MQTT 5 connection options and a last will](06_mqtt5/04_connection_options_and_last_will.php)
 - [Disconnect with MQTT 5 options](06_mqtt5/05_disconnect_with_options.php)
 
+### 7) WebSockets
+
+Besides the standard TCP-based MQTT communication, the client also supports communication over WebSockets, both plain and secure (WSS).
+
+- [Publish a message over WebSockets](07_websockets/01_publish.php)
+- [Subscribe to a topic over WebSockets](07_websockets/02_subscribe.php)
+- [Publish a message over secure WebSockets (WSS)](07_websockets/03_publish_tls.php)
+
 ## How to run the examples?
 
 Simply clone the repository and run `composer install` to install the required dependencies.
